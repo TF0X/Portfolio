@@ -175,13 +175,15 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 <div class="hero-copy">
 <p class="kicker">Cloud &amp; DevOps Engineer</p>
 <h1 id="name" aria-label="Priyansh Singh"><span id="given-name" aria-hidden="true">Priyansh</span> <span class="surname" aria-hidden="true">Singh.</span></h1>
-<p>I work on Azure and AKS infrastructure, infrastructure as code, and observability, including for HIPAA-regulated healthcare workloads.</p>
+<p>I build Azure and AKS infrastructure, observability, and AI platforms, including for HIPAA-regulated healthcare workloads.</p>
 </div>
 <div class="hero-index">
 <h2>Explore</h2>
 <ul>
 <li><a href="#healthcare-platform"><strong>Healthcare Platform</strong><span>Azure / AKS</span></a></li>
-<li><a href="#swiggy"><strong>Swiggy</strong><span>Microsoft Fabric / Kafka</span></a></li>
+<li><a href="#swiggy"><strong>Swiggy</strong><span>Microsoft Fabric / Purview</span></a></li>
+<li><a href="#fyfe"><strong>Fyfe</strong><span>RAG / Azure AI Search</span></a></li>
+<li><a href="#internal-ai-chatbot"><strong>Internal AI Chatbot</strong><span>Azure AI / Vertex AI</span></a></li>
 <li><a href="#experience"><strong>Experience</strong><span>Mandelbulb Technologies</span></a></li>
 </ul>
 </div>
@@ -193,30 +195,50 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 <h2 class="work-title wrap" id="work-heading">Selected projects</h2>
 <article class="project" id="healthcare-platform">
 <div class="wrap">
-<div class="project-head"><span class="index">Healthcare infrastructure</span><h3>Healthcare Platform</h3><p class="stack">Azure · AKS · Terraform · GitHub Actions</p></div>
-<div class="notes"><p>Azure infrastructure for healthcare workloads. Fixed hub-and-spoke traffic to cut NAT gateway egress by about 48 TB a month.</p><ul class="detail-list" role="list">
+<div class="project-head"><span class="index">Healthcare infrastructure</span><h3>Healthcare Platform</h3><p class="stack">Azure · AKS · Helm · GitHub Actions</p></div>
+<div class="notes"><p>Rerouted hub-and-spoke traffic for a private healthcare platform, cutting NAT Gateway egress by about 48 TB per month.</p><ul class="detail-list" role="list">
 <li><span>Cut NAT Gateway egress by ~48 TB/month, saving ~$30K/year (~$2.5K/month) by fixing hub-and-spoke traffic.</span></li>
-<li><span>Ensured HIPAA compliance on private infra: access control, network isolation, secure ingress/egress and audit logging.</span></li>
+<li><span>Built HIPAA-compliant private infra: access control, network isolation, secure ingress/egress, VPN and FHIR integrations.</span></li>
 <li><span>Deployed Apache Airflow, Airbyte and Superset on AKS via Helm, orchestrating 300+ DAGs for healthcare data.</span></li>
-<li><span>Managed Dev/Prod AKS running 30+ workloads with canary deployments, cutting release downtime by up to 50%.</span></li>
-<li><span>Migrated CI/CD from Azure DevOps to GitHub Actions, improving pipeline speed and efficiency by 19%.</span></li>
+<li><span>Ran Dev/Prod AKS with 30+ workloads and canary deploys (~50% less downtime); moved CI/CD to GitHub Actions.</span></li>
 <li><span>Owned end-to-end observability for all infra (AKS, App Service, APIM, PostgreSQL), improving MTTD/MTTR by ~30%.</span></li>
-<li><span>Set up mTLS (DigiCert PKI, Key Vault keys) and webhook ingestion infra for a major EHR vendor integration.</span></li>
-<li><span>Managed AWS RDS databases and security groups, restricting database access to private, least-privilege paths.</span></li>
-<li><span>Configured Azure VPN for secure hybrid access; supported FHIR integrations and healthcare DB migrations.</span></li>
-<li><span>Secured internal/external APIs via API Management with rate limiting, key-based access control and policies.</span></li>
+<li><span>Set up mTLS (DigiCert PKI, Key Vault) for an EHR integration; hardened the API surface before a pentest.</span></li>
 </ul></div>
 </div>
 </article>
 <article class="project mirror dark" id="swiggy">
 <div class="wrap">
-<div class="project-head"><span class="index">Data platform</span><h3>Swiggy</h3><p class="stack">Microsoft Fabric · GitHub · AWS Kafka</p></div>
-<div class="notes"><p>Rolled out Microsoft Fabric and connected AWS Kafka streams for real-time analytics across clouds.</p><ul class="detail-list" role="list">
+<div class="project-head"><span class="index">Data platform</span><h3>Swiggy</h3><p class="stack">Microsoft Fabric · Microsoft Purview · GitHub</p></div>
+<div class="notes"><p>Rolled out Microsoft Fabric with private connectivity, data loss prevention, and deployment automation.</p><ul class="detail-list" role="list">
 <li><span>Rolled out Microsoft Fabric across the organization, partnering cross-functionally with data and analytics teams.</span></li>
 <li><span>Designed Fabric private networking, integrating with existing private infra and provisioning new private endpoints.</span></li>
 <li><span>Built a custom GitHub CI/CD pipeline on Fabric APIs during private preview, ahead of GA deployment tooling.</span></li>
-<li><span>Integrated AWS Kafka streams with Microsoft Fabric, enabling cross-cloud, real-time data ingestion for analytics.</span></li>
-<li><span>Shipped a Copilot agent for Power BI and Fabric-based alerting; built custom GitHub workflows for issue tracking.</span></li>
+<li><span>Enforced DLP policies via Microsoft Purview; shipped a Copilot agent for Power BI and Fabric-based alerting.</span></li>
+</ul></div>
+</div>
+</article>
+<article class="project" id="fyfe">
+<div class="wrap">
+<div class="project-head"><span class="index">Retrieval and multi-agent AI</span><h3>Fyfe · AI Chatbot</h3><p class="stack">Azure OpenAI · Azure AI Search · APIM · Grafana</p></div>
+<div class="notes"><p>Built three chatbots on a shared platform for proposal generation, review, and knowledge search.</p><ul class="detail-list" role="list">
+<li><span>Built three chatbots on a shared RAG, multi-agent platform: proposal generation, review and knowledge search.</span></li>
+<li><span>Indexed a SharePoint knowledge base in Azure AI Search: chunking, embeddings, incremental indexers and ranking.</span></li>
+<li><span>Proposal bot drafts bid and tender sections from past proposals; review bot checks specs against standards.</span></li>
+<li><span>Served Azure OpenAI and open-weight models behind APIM with token limits and quotas; later an AI Gateway.</span></li>
+<li><span>Added content-safety guardrails and prompt hardening; AIOps dashboards in Grafana for token spend and latency.</span></li>
+</ul></div>
+</div>
+</article>
+<article class="project mirror dark" id="internal-ai-chatbot">
+<div class="wrap">
+<div class="project-head"><span class="index">Leading e-commerce &amp; digital platform</span><h3>Internal AI Chatbot</h3><p class="stack">Azure AI Foundry · Google Vertex AI · APIM · Microsoft Purview</p></div>
+<div class="notes"><p>Built an internal multi-agent chatbot with role-based access and a shared gateway for Azure and Google models.</p><ul class="detail-list" role="list">
+<li><span>Built an internal multi-agent chatbot with tiered auth levels and an admin console for access and policy control.</span></li>
+<li><span>Shipped role- and brand-based personas (electronics retail, fashion) with scoped tools, tone and data access.</span></li>
+<li><span>Set up a brownfield AI landing zone on existing Azure infra: subscriptions, identity, private endpoints and DNS zones.</span></li>
+<li><span>Fronted models with APIM for auth and per-team quotas, with token usage and cost visibility per team.</span></li>
+<li><span>Integrated Microsoft Purview DLP via API into the chat extension to scan prompts and block sensitive data.</span></li>
+<li><span>Served Azure AI Foundry and Google Vertex AI models behind one gateway; added speech-to-text and TTS.</span></li>
 </ul></div>
 </div>
 </article>
@@ -225,15 +247,11 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 <h2 id="experience-heading">Experience</h2>
 <div><h3>Cloud Engineer · Mandelbulb Technologies</h3><p class="stack">October 2024 – Present</p>
 <ul class="detail-list" role="list">
-<li><span>Worked on multi-project observability: Grafana, Prometheus, Loki, Zabbix, Azure Monitor, CloudWatch, New Relic.</span></li>
+<li><span>Built observability with ELK, Grafana, Prometheus, Loki and Azure Monitor; automated certificate-expiry alerting.</span></li>
 <li><span>Owned deployments and incident resolution across AKS, Azure Container Apps, App Services and on-prem workloads.</span></li>
-<li><span>Automated log-pipeline and cert-expiry alerts via Azure Monitor and CloudWatch, reducing time-to-detect.</span></li>
-<li><span>Built reusable custom IaC modules in Terraform and ARM templates, cutting environment provisioning time by ~70%.</span></li>
-<li><span>Built CI/CD in Azure DevOps, GitHub Actions and AWS CodePipeline; multi-stage Docker cut image size by up to 60%.</span></li>
+<li><span>Built reusable Terraform/ARM modules (~70% faster provisioning); multi-stage Docker builds cut image size by 60%.</span></li>
 <li><span>Hardened security with Microsoft Defender and Intune MDM; helped migrate AD → Entra ID with conditional access.</span></li>
 <li><span>Set up Kafka event-driven pipelines end to end: topic design, producers/consumers, lag and throughput monitoring.</span></li>
-<li><span>Supported AI workloads and AIOps on Azure AI Foundry: model hosting infra, monitoring and cost control.</span></li>
-<li><span>Helped deploy a RAG chatbot on Azure OpenAI and Azure AI Search: embeddings, vector search, private endpoints.</span></li>
 </ul></div></section>
 <section id="certifications" class="resume-block wrap" aria-labelledby="certifications-heading">
 <h2 id="certifications-heading">Certifications</h2>
@@ -245,8 +263,8 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 <section id="skills" class="resume-block wrap" aria-labelledby="skills-heading">
 <h2 id="skills-heading">Skills</h2>
 <dl class="skills-list">
-<div><dt>Core</dt><dd>Azure, AWS, Linux, hub-and-spoke private networking, VPN, IAM (AD, Entra ID), IaC, CI/CD, HA, observability, RCA, cost optimization, security hardening, HIPAA compliance, GitOps, DevSecOps, SRE, automation.</dd></div>
-<div><dt>Tools &amp; Platforms</dt><dd>AKS, Helm, Docker, Terraform, ARM, Azure DevOps, GitHub Actions, APIM, Key Vault, Grafana, Prometheus, Loki, New Relic, Kafka, Airflow, Airbyte, Superset, Microsoft Fabric, Zabbix, CloudWatch, CodePipeline.</dd></div>
+<div><dt>Core</dt><dd>Azure, AWS, Linux, private networking, VPN, IAM (Entra ID), IaC, CI/CD, observability, RCA, security hardening, HIPAA.</dd></div>
+<div><dt>Tools &amp; Platforms</dt><dd>AKS, Helm, Docker, Terraform, ARM, Azure DevOps, GitHub Actions, APIM, Key Vault, Grafana, Prometheus, Loki, New Relic, Kafka, Airflow, Airbyte, Superset, Microsoft Fabric, Defender, Intune.</dd></div>
 <div><dt>Languages</dt><dd>Bash, Python, PHP, Node.js, Go, .NET.</dd></div>
 </dl></section>
 <section id="education" class="resume-block wrap" aria-labelledby="education-heading">

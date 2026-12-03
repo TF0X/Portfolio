@@ -473,7 +473,7 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
     endGlitch = setTimeout(() => {
       document.documentElement.classList.remove("is-glitching");
     }, 100 + Math.random() * 500);
-    nextGlitch = setTimeout(invertScreen, 30000);
+    nextGlitch = setTimeout(invertScreen, 30000 + Math.random() * 90000);
   }
 
   function scheduleScreenGlitch() {

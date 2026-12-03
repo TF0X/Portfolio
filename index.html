@@ -131,40 +131,64 @@ footer { padding-block: 3rem; }
 footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 .contact-links { border-top: 1px solid var(--line); padding-top: 1rem; }
 .contact-links .stack { color: inherit; overflow-wrap: anywhere; }
-@media (max-width: 46rem) {
-  .wrap { width: calc(100% - 2.5rem); }
-  header { flex-wrap: wrap; padding-block: .9rem; }
-  nav { gap: .55rem 1rem; }
+@media (max-width: 50rem) {
+  .wrap { width: calc(100% - clamp(2rem, 9vw, 3.5rem)); }
+  header { align-items: center; gap: .5rem; padding-block: .25rem; }
+  nav { gap: clamp(.4rem, 2.8vw, 1.25rem); }
+  nav a, .brand { display: inline-flex; align-items: center; min-height: 44px; }
+  nav a { padding-inline: .175rem; }
+  .brand { min-width: 44px; }
   .hero, .project .wrap, .project.mirror .wrap, .resume-block {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero { gap: 1.75rem; padding-block: 2.5rem; }
-  .hero-index { margin: 0; padding: 0; border-left: 0; }
-  .hero-index a { padding-block: .6rem; }
-  .hero-copy::after, .mirror h3::after { display: none; }
-  h1 { font-size: clamp(2.8rem, 13vw, 5.8rem); }
-  .project, .resume-block { padding-block: 3rem; }
-  .project .wrap, .resume-block { row-gap: 1.4rem; }
-  #work .work-title { font-size: .9375rem; }
-  .project h3 {
-    font-size: clamp(2.2rem, 7vw, 3rem);
-    line-height: 1.05;
-    margin-block: .25em .4em;
+  .hero { gap: 1.65rem; padding-block: 1.85rem 1.45rem; }
+  h1 { font-size: clamp(3rem, 14.5vw, 6.7rem); margin-block: .2em .3em; }
+  h1 .surname { margin-left: 12%; }
+  .hero-copy::after { top: 1.25rem; right: 4%; width: 13%; height: .9rem; }
+  .hero-copy > p:last-child { max-width: 38ch; }
+  .hero-index { margin: 0 0 0 clamp(.5rem, 4vw, 2rem); padding: 0; border-left: 0; }
+  .hero-index h2 { margin-bottom: .4rem; }
+  .hero-index a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: 48px;
+    gap: .55rem;
+    line-height: 1.25;
+    padding-block: .6rem;
   }
+  .hero-index a span { font-size: .8125rem; text-align: right; }
+  #work .work-title { padding-block: .85rem; font-size: .9375rem; }
+  .project, .resume-block { padding-block: clamp(1.75rem, 6vw, 2.75rem); }
+  .project .wrap, .resume-block { row-gap: 1rem; }
+  .project h3 {
+    font-size: clamp(2rem, 7.9vw, 3.6rem);
+    line-height: .98;
+    overflow-wrap: normal;
+    margin-block: .25em .35em;
+  }
+  .mirror h3::after { left: 11%; top: 53%; width: 74%; }
   #experience h2 { font-size: clamp(1.85rem, 5.5vw, 2.45rem); }
   .mirror .project-head, .mirror .notes { grid-area: auto; }
-  .mirror .project-head { padding-top: 0; }
-  .notes { border-top: 0; padding-top: 0; }
-  .notes p { margin-bottom: 0; font-size: .9375rem; }
-  .detail-list { font-size: .84375rem; margin-top: 1.35rem; }
-  .detail-list li {
-    border-bottom: 0;
-    padding-block: 0;
+  .mirror .project-head { padding: 0 0 0 clamp(.4rem, 3vw, 1.5rem); }
+  .notes { padding-top: .75rem; }
+  .notes p { margin: 0; }
+  .detail-list { font: 1rem/1.5 Arial, sans-serif; margin-top: .75rem; }
+  .detail-list li,
+  .detail-list li:nth-child(4n + 1),
+  .detail-list li:nth-child(4n + 3),
+  .detail-list li:nth-child(4n + 4) {
+    --indent: 0;
+    grid-template-columns: 1.2rem minmax(0, 1fr);
+    padding-block: .5rem;
   }
-  .detail-list li + li { margin-block-start: .95rem; }
-  .detail-list li:nth-child(4n + 1) { --indent: .5rem; }
-  .detail-list li:nth-child(4n + 3) { --indent: .9rem; }
-  .detail-list li:nth-child(4n + 4) { --indent: .25rem; }
+  .detail-list li:last-child { border-bottom: 0; }
+  .detail-list li::before { font-family: var(--mono); }
+  .credentials li { padding-block: .35rem; }
+  .credentials a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .3rem; }
+  footer { padding-block: 2rem; }
+  .contact-links { gap: .15rem 1rem; padding-top: .5rem; }
+  .contact-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 </style>
 </head>
@@ -369,7 +393,7 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
       if (reducedMotion.matches || document.hidden) return;
 
       const currentRun = run;
-      const concurrentCount = 10 + Math.floor(Math.random() * 6);
+      const concurrentCount = root === document.body ? 10 + Math.floor(Math.random() * 6) : 2;
       for (let index = 0; index < concurrentCount; index += 1) {
         schedule(() => animateCharacter(currentRun), index * 65);
       }
@@ -380,7 +404,8 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
     restart();
   }
 
-  animateVisibleCharacters(document.body);
+  const phoneLayout = window.matchMedia("(max-width: 50rem)").matches;
+  animateVisibleCharacters(phoneLayout ? document.querySelector("#name") : document.body);
 </script>
 </body>
 </html>

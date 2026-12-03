@@ -131,27 +131,22 @@ footer { padding-block: 3rem; }
 footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 .contact-links { border-top: 1px solid var(--line); padding-top: 1rem; }
 .contact-links .stack { color: inherit; overflow-wrap: anywhere; }
-.experience-readme {
-  border: 1px solid #b3162b;
-  margin-top: 1rem;
-  padding: .45rem .85rem;
-}
-.experience-readme summary {
+.readme { margin-top: .65rem; }
+.readme summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
+  width: fit-content;
   min-height: 44px;
   cursor: pointer;
   list-style: none;
   font: bold .8125rem/1.4 var(--mono);
 }
-.experience-readme summary::-webkit-details-marker { display: none; }
-.readme-label { color: #b3162b; }
-.readme-action { text-decoration: underline; text-underline-offset: .22em; }
-.readme-less, .experience-readme[open] .readme-more { display: none; }
-.experience-readme[open] .readme-less { display: inline; }
-.experience-readme .detail-list { margin-block: 0 .45rem; }
+.readme summary::-webkit-details-marker { display: none; }
+.readme-action { border: 1px solid #b3162b; padding: .3rem .6rem; }
+.readme summary:hover .readme-action { text-decoration: underline; }
+.readme-less, .readme[open] .readme-more { display: none; }
+.readme[open] .readme-less { display: inline; }
+.readme .detail-list { margin-top: .45rem; }
 @media (max-width: 50rem) {
   .wrap { width: calc(100% - clamp(2rem, 9vw, 3.5rem)); }
   header { align-items: center; gap: .5rem; padding-block: .25rem; }
@@ -194,7 +189,6 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   .project:not(.mirror) .notes { margin-inline-start: clamp(.5rem, 4vw, 1.75rem); }
   .mirror .project-head { padding: 0; margin-inline-start: clamp(1.1rem, 8vw, 4rem); }
   .mirror .notes { margin-inline-end: clamp(.25rem, 2vw, 1rem); }
-  .experience-readme { margin-inline-start: clamp(.35rem, 3vw, 1.35rem); }
   .notes { padding-top: .75rem; }
   .notes p { margin: 0; font-size: .9375rem; }
   .detail-list { font-size: .84375rem; margin-top: .75rem; }
@@ -244,68 +238,83 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 <h2 class="work-title wrap" id="work-heading">Selected projects</h2>
 <article class="project" id="healthcare-platform">
 <div class="wrap">
-<div class="project-head"><span class="index">Healthcare infrastructure</span><h3>Healthcare Platform</h3><p class="stack">Azure · AKS · Helm · GitHub Actions</p></div>
-<div class="notes"><p>Rerouted hub-and-spoke traffic for a private healthcare platform, cutting NAT Gateway egress by about 48 TB per month.</p><ul class="detail-list" role="list">
+<div class="project-head"><span class="index">Healthcare infrastructure</span><h3 id="healthcare-platform-heading">Healthcare Platform</h3><p class="stack">Azure · AKS · Helm · GitHub Actions</p></div>
+<div class="notes"><p>Rerouted hub-and-spoke traffic for a private healthcare platform, cutting NAT Gateway egress by about 48 TB per month.</p>
+<details class="readme">
+<summary aria-describedby="healthcare-platform-heading"><span class="readme-action"><span class="readme-more">Read more</span><span class="readme-less">Read less</span></span></summary>
+<ul class="detail-list" role="list">
 <li><span>Cut NAT Gateway egress by ~48 TB/month, saving ~$30K/year (~$2.5K/month) by fixing hub-and-spoke traffic.</span></li>
 <li><span>Built HIPAA-compliant private infra: access control, network isolation, secure ingress/egress, VPN and FHIR integrations.</span></li>
 <li><span>Deployed Apache Airflow, Airbyte and Superset on AKS via Helm, orchestrating 300+ DAGs for healthcare data.</span></li>
 <li><span>Ran Dev/Prod AKS with 30+ workloads and canary deploys (~50% less downtime); moved CI/CD to GitHub Actions.</span></li>
 <li><span>Owned end-to-end observability for all infra (AKS, App Service, APIM, PostgreSQL), improving MTTD/MTTR by ~30%.</span></li>
 <li><span>Set up mTLS (DigiCert PKI, Key Vault) for an EHR integration; hardened the API surface before a pentest.</span></li>
-</ul></div>
+</ul>
+</details></div>
 </div>
 </article>
 <article class="project mirror dark" id="swiggy">
 <div class="wrap">
-<div class="project-head"><span class="index">Data platform</span><h3>Swiggy</h3><p class="stack">Microsoft Fabric · Microsoft Purview · GitHub</p></div>
-<div class="notes"><p>Rolled out Microsoft Fabric with private connectivity, data loss prevention, and deployment automation.</p><ul class="detail-list" role="list">
+<div class="project-head"><span class="index">Data platform</span><h3 id="swiggy-heading">Swiggy</h3><p class="stack">Microsoft Fabric · Microsoft Purview · GitHub</p></div>
+<div class="notes"><p>Rolled out Microsoft Fabric with private connectivity, data loss prevention, and deployment automation.</p>
+<details class="readme">
+<summary aria-describedby="swiggy-heading"><span class="readme-action"><span class="readme-more">Read more</span><span class="readme-less">Read less</span></span></summary>
+<ul class="detail-list" role="list">
 <li><span>Rolled out Microsoft Fabric across the organization, partnering cross-functionally with data and analytics teams.</span></li>
 <li><span>Designed Fabric private networking, integrating with existing private infra and provisioning new private endpoints.</span></li>
 <li><span>Built a custom GitHub CI/CD pipeline on Fabric APIs during private preview, ahead of GA deployment tooling.</span></li>
 <li><span>Enforced DLP policies via Microsoft Purview; shipped a Copilot agent for Power BI and Fabric-based alerting.</span></li>
-</ul></div>
+</ul>
+</details></div>
 </div>
 </article>
 <article class="project" id="fyfe">
 <div class="wrap">
-<div class="project-head"><span class="index">Retrieval and multi-agent AI</span><h3>Fyfe · AI Chatbot</h3><p class="stack">Azure OpenAI · Azure AI Search · APIM · Grafana</p></div>
-<div class="notes"><p>Built three chatbots on a shared platform for proposal generation, review, and knowledge search.</p><ul class="detail-list" role="list">
+<div class="project-head"><span class="index">Retrieval and multi-agent AI</span><h3 id="fyfe-heading">Fyfe · AI Chatbot</h3><p class="stack">Azure OpenAI · Azure AI Search · APIM · Grafana</p></div>
+<div class="notes"><p>Built three chatbots on a shared platform for proposal generation, review, and knowledge search.</p>
+<details class="readme">
+<summary aria-describedby="fyfe-heading"><span class="readme-action"><span class="readme-more">Read more</span><span class="readme-less">Read less</span></span></summary>
+<ul class="detail-list" role="list">
 <li><span>Built three chatbots on a shared RAG, multi-agent platform: proposal generation, review and knowledge search.</span></li>
 <li><span>Indexed a SharePoint knowledge base in Azure AI Search: chunking, embeddings, incremental indexers and ranking.</span></li>
 <li><span>Proposal bot drafts bid and tender sections from past proposals; review bot checks specs against standards.</span></li>
 <li><span>Served Azure OpenAI and open-weight models behind APIM with token limits and quotas; later an AI Gateway.</span></li>
 <li><span>Added content-safety guardrails and prompt hardening; AIOps dashboards in Grafana for token spend and latency.</span></li>
-</ul></div>
+</ul>
+</details></div>
 </div>
 </article>
 <article class="project mirror dark" id="internal-ai-chatbot">
 <div class="wrap">
-<div class="project-head"><span class="index">Leading e-commerce &amp; digital platform</span><h3>Internal AI Chatbot</h3><p class="stack">Azure AI Foundry · Google Vertex AI · APIM · Microsoft Purview</p></div>
-<div class="notes"><p>Built an internal multi-agent chatbot with role-based access and a shared gateway for Azure and Google models.</p><ul class="detail-list" role="list">
+<div class="project-head"><span class="index">Leading e-commerce &amp; digital platform</span><h3 id="internal-ai-chatbot-heading">Internal AI Chatbot</h3><p class="stack">Azure AI Foundry · Google Vertex AI · APIM · Microsoft Purview</p></div>
+<div class="notes"><p>Built an internal multi-agent chatbot with role-based access and a shared gateway for Azure and Google models.</p>
+<details class="readme">
+<summary aria-describedby="internal-ai-chatbot-heading"><span class="readme-action"><span class="readme-more">Read more</span><span class="readme-less">Read less</span></span></summary>
+<ul class="detail-list" role="list">
 <li><span>Built an internal multi-agent chatbot with tiered auth levels and an admin console for access and policy control.</span></li>
 <li><span>Shipped role- and brand-based personas (electronics retail, fashion) with scoped tools, tone and data access.</span></li>
 <li><span>Set up a brownfield AI landing zone on existing Azure infra: subscriptions, identity, private endpoints and DNS zones.</span></li>
 <li><span>Fronted models with APIM for auth and per-team quotas, with token usage and cost visibility per team.</span></li>
 <li><span>Integrated Microsoft Purview DLP via API into the chat extension to scan prompts and block sensitive data.</span></li>
 <li><span>Served Azure AI Foundry and Google Vertex AI models behind one gateway; added speech-to-text and TTS.</span></li>
-</ul></div>
+</ul>
+</details></div>
 </div>
 </article>
 </section>
 <section id="experience" class="resume-block wrap" aria-labelledby="experience-heading">
 <h2 id="experience-heading">Experience</h2>
 <div><h3>Cloud Engineer · Mandelbulb Technologies</h3><p class="stack">October 2024 – Present</p>
+<details class="readme">
+<summary aria-describedby="experience-heading"><span class="readme-action"><span class="readme-more">Read more</span><span class="readme-less">Read less</span></span></summary>
 <ul class="detail-list" role="list">
 <li><span>Built observability with ELK, Grafana, Prometheus, Loki and Azure Monitor; automated certificate-expiry alerting.</span></li>
 <li><span>Owned deployments and incident resolution across AKS, Azure Container Apps, App Services and on-prem workloads.</span></li>
-</ul>
-<details class="experience-readme">
-<summary><span class="readme-label">README</span><span class="readme-action"><span class="readme-more">Read more</span><span class="readme-less">Read less</span></span></summary>
-<ul class="detail-list" role="list">
 <li><span>Built reusable Terraform/ARM modules (~70% faster provisioning); multi-stage Docker builds cut image size by 60%.</span></li>
 <li><span>Hardened security with Microsoft Defender and Intune MDM; helped migrate AD → Entra ID with conditional access.</span></li>
 <li><span>Set up Kafka event-driven pipelines end to end: topic design, producers/consumers, lag and throughput monitoring.</span></li>
-</ul></details></div></section>
+</ul>
+</details></div></section>
 <section id="certifications" class="resume-block wrap" aria-labelledby="certifications-heading">
 <h2 id="certifications-heading">Certifications</h2>
 <ul class="credentials" role="list">

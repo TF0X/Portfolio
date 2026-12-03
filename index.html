@@ -209,6 +209,14 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   .contact-links { gap: .15rem 1rem; padding-top: .5rem; }
   .contact-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+#internal-ai-chatbot { overflow-x: clip; }
+#internal-ai-chatbot-heading::after {
+  inset-inline: -100vw;
+  top: 57%;
+  width: auto;
+  height: clamp(11px, 1.45vw, 24px);
+  transform: rotate(-8deg);
+}
 </style>
 </head>
 <body id="top">

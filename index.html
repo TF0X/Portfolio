@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Priyansh Singh’s Cloud and DevOps engineering portfolio.">
+<title>Priyansh Singh — Cloud &amp; DevOps</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@700&amp;display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #000;
+  --paper: #fff;
+  --muted: #595959;
+  --line: #c9c9c9;
+  --mono: "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 Arial, sans-serif; }
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--muted); outline-offset: 5px; }
+.wrap { width: min(88%, 76rem); margin-inline: auto; }
+.dark { color: var(--paper); background: var(--ink); --muted: #bdbdbd; --line: #5e5e5e; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+nav, .contact-links { display: flex; flex-wrap: wrap; gap: .65rem clamp(1rem, 3vw, 2.75rem); }
+nav a, .brand { text-decoration: none; font: bold .875rem var(--mono); }
+nav a:hover { text-decoration: underline; }
+.brand, .kicker, .stack, .index { color: var(--muted); }
+.kicker, .stack, .index, .work-title { font: bold .875rem/1.5 var(--mono); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 2rem 6%; align-items: end; padding-block: clamp(3rem, 8vw, 8rem) clamp(3rem, 6vw, 6rem); }
+.kicker { margin: 0; }
+h1, .project h3, footer h2 { letter-spacing: -.075em; line-height: .9; }
+h1 { font-size: clamp(3.3rem, 9.6vw, 9rem); margin: .19em 0 .27em; }
+h1 .surname, .project h3 { position: relative; display: block; width: fit-content; }
+h1 .surname { margin-left: 14%; }
+.mirror h3::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  height: clamp(2px, .42vw, 6px);
+  background: white;
+  mix-blend-mode: difference;
+}
+h1 .surname::after {
+  content: "";
+  position: absolute;
+  inset: 23% -8% -4% 38%;
+  pointer-events: none;
+  background: white;
+  mix-blend-mode: difference;
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 75% 84%, 75% 100%, 0 100%);
+  transform: rotate(-7deg);
+}
+.hero-copy { position: relative; }
+.hero-copy::after {
+  content: "";
+  position: absolute;
+  top: 1.7rem;
+  right: 2%;
+  width: 24%;
+  height: 1.5rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: skewX(-27deg);
+  pointer-events: none;
+}
+.intro { border-bottom: 1px solid var(--ink); }
+.hero-index { padding-left: clamp(.85rem, 2.5vw, 2.25rem); border-left: 1px solid var(--ink); }
+#healthcare-platform { background: #f2f2f2; }
+.mirror h3::after { left: 17%; top: 59%; width: 89%; transform: rotate(8deg); }
+.hero-copy > p:last-child { max-width: 42ch; margin: 0; font-size: clamp(1rem, 1.5vw, 1.2rem); }
+.hero-index { margin-bottom: .3rem; }
+.hero-index h2 { margin-top: 0; font: bold .875rem var(--mono); color: var(--muted); }
+.hero-index ul, .credentials { list-style: none; padding: 0; margin: 0; }
+.hero-index li, .credentials li { border-top: 1px solid var(--line); }
+.hero-index li:last-child, .credentials li:last-child { border-bottom: 1px solid var(--line); }
+.hero-index a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .75rem; padding: .75rem 0; text-decoration: none; }
+.hero-index a:hover strong { text-decoration: underline; }
+.hero-index a span { font: .875rem var(--mono); }
+.work-title { padding-block: 1.25rem; margin-block: 0; border-bottom: 1px solid var(--line); }
+.project { padding-block: clamp(2.75rem, 6vw, 6rem); }
+.project .wrap, .resume-block { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem 7%; align-items: start; }
+.project h3 { font-size: clamp(2.2rem, 5.7vw, 5.25rem); max-width: 100%; margin: .15em 0 .3em; }
+.project .stack { margin: 0; }
+.project.mirror .wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.mirror .project-head { grid-column: 2; grid-row: 1; padding-top: clamp(0rem, 2vw, 2rem); }
+.mirror .notes { grid-column: 1; grid-row: 1; }
+.notes, .resume-block { border-top: 1px solid var(--line); }
+.notes { padding-top: .9rem; }
+.notes p, .resume-block h3 { margin: 0 0 .75rem; }
+.resume-block { padding-block: clamp(2rem, 4vw, 3.5rem); }
+#experience { border-top: 0; }
+#work .work-title, .project h3, #experience h2 {
+  font-family: "Doto", var(--mono);
+  font-weight: 700;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+#work .work-title { font-size: .8125rem; }
+#experience h2 { font-size: clamp(1.4rem, 3.5vw, 2.65rem); }
+.detail-list {
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  font: .875rem/1.6 var(--mono);
+}
+.detail-list li {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  margin-inline-start: var(--indent, 0);
+  padding-block: .5rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.detail-list li:nth-child(4n + 1) { --indent: min(6ch, 8%); }
+.detail-list li:nth-child(4n + 3) { --indent: min(15ch, 17%); }
+.detail-list li:nth-child(4n + 4) { --indent: min(3ch, 4%); }
+.detail-list li::before {
+  content: "-" / "";
+  color: var(--muted);
+}
+.resume-block h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 3rem); letter-spacing: -.06em; line-height: 1; }
+.credentials li { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding-block: .65rem; }
+.credentials .stack { display: block; }
+.skills-list { margin: 0; }
+.skills-list div + div { margin-top: .75rem; }
+dt { font-weight: bold; }
+dd { margin: .2rem 0 0; }
+footer { padding-block: 3rem; }
+footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
+.contact-links { border-top: 1px solid var(--line); padding-top: 1rem; }
+.contact-links .stack { color: inherit; overflow-wrap: anywhere; }
+@media (max-width: 46rem) {
+  .wrap { width: calc(100% - 2.5rem); }
+  header { flex-wrap: wrap; padding-block: .9rem; }
+  nav { gap: .55rem 1rem; }
+  .hero, .project .wrap, .project.mirror .wrap, .resume-block {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero { gap: 1.75rem; padding-block: 2.5rem; }
+  .hero-index { margin: 0; padding: 0; border-left: 0; }
+  .hero-index a { padding-block: .6rem; }
+  .hero-copy::after, .mirror h3::after { display: none; }
+  h1 { font-size: clamp(2.8rem, 13vw, 5.8rem); }
+  .project, .resume-block { padding-block: 3rem; }
+  .project .wrap, .resume-block { row-gap: 1.4rem; }
+  #work .work-title { font-size: .9375rem; }
+  .project h3 {
+    font-size: clamp(2.2rem, 7vw, 3rem);
+    line-height: 1.05;
+    margin-block: .25em .4em;
+  }
+  #experience h2 { font-size: clamp(1.85rem, 5.5vw, 2.45rem); }
+  .mirror .project-head, .mirror .notes { grid-area: auto; }
+  .mirror .project-head { padding-top: 0; }
+  .notes { border-top: 0; padding-top: 0; }
+  .notes p { margin-bottom: 0; font-size: .9375rem; }
+  .detail-list { font-size: .84375rem; margin-top: 1.35rem; }
+  .detail-list li {
+    border-bottom: 0;
+    padding-block: 0;
+  }
+  .detail-list li + li { margin-block-start: .95rem; }
+  .detail-list li:nth-child(4n + 1) { --indent: .5rem; }
+  .detail-list li:nth-child(4n + 3) { --indent: .9rem; }
+  .detail-list li:nth-child(4n + 4) { --indent: .25rem; }
+}
+</style>
+</head>
+<body id="top">
+<div class="intro">
+<header class="wrap"><a class="brand" href="#top" aria-label="Priyansh Singh home">PS.</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
+<section class="hero wrap" aria-labelledby="name">
+<div class="hero-copy">
+<p class="kicker">Cloud &amp; DevOps Engineer</p>
+<h1 id="name" aria-label="Priyansh Singh"><span id="given-name" aria-hidden="true">Priyansh</span> <span class="surname" aria-hidden="true">Singh.</span></h1>
+<p>I work on Azure and AKS infrastructure, infrastructure as code, and observability, including for HIPAA-regulated healthcare workloads.</p>
+</div>
+<div class="hero-index">
+<h2>Explore</h2>
+<ul>
+<li><a href="#healthcare-platform"><strong>Healthcare Platform</strong><span>Azure / AKS</span></a></li>
+<li><a href="#swiggy"><strong>Swiggy</strong><span>Microsoft Fabric / Kafka</span></a></li>
+<li><a href="#experience"><strong>Experience</strong><span>Mandelbulb Technologies</span></a></li>
+</ul>
+</div>
+</section>
+
+</div>
+<main>
+<section id="work" aria-labelledby="work-heading">
+<h2 class="work-title wrap" id="work-heading">Selected projects</h2>
+<article class="project" id="healthcare-platform">
+<div class="wrap">
+<div class="project-head"><span class="index">Healthcare infrastructure</span><h3>Healthcare Platform</h3><p class="stack">Azure · AKS · Terraform · GitHub Actions</p></div>
+<div class="notes"><p>Azure infrastructure for healthcare workloads. Fixed hub-and-spoke traffic to cut NAT gateway egress by about 48 TB a month.</p><ul class="detail-list" role="list">
+<li><span>Cut NAT Gateway egress by ~48 TB/month, saving ~$30K/year (~$2.5K/month) by fixing hub-and-spoke traffic.</span></li>
+<li><span>Ensured HIPAA compliance on private infra: access control, network isolation, secure ingress/egress and audit logging.</span></li>
+<li><span>Deployed Apache Airflow, Airbyte and Superset on AKS via Helm, orchestrating 300+ DAGs for healthcare data.</span></li>
+<li><span>Managed Dev/Prod AKS running 30+ workloads with canary deployments, cutting release downtime by up to 50%.</span></li>
+<li><span>Migrated CI/CD from Azure DevOps to GitHub Actions, improving pipeline speed and efficiency by 19%.</span></li>
+<li><span>Owned end-to-end observability for all infra (AKS, App Service, APIM, PostgreSQL), improving MTTD/MTTR by ~30%.</span></li>
+<li><span>Set up mTLS (DigiCert PKI, Key Vault keys) and webhook ingestion infra for a major EHR vendor integration.</span></li>
+<li><span>Managed AWS RDS databases and security groups, restricting database access to private, least-privilege paths.</span></li>
+<li><span>Configured Azure VPN for secure hybrid access; supported FHIR integrations and healthcare DB migrations.</span></li>
+<li><span>Secured internal/external APIs via API Management with rate limiting, key-based access control and policies.</span></li>
+</ul></div>
+</div>
+</article>
+<article class="project mirror dark" id="swiggy">
+<div class="wrap">
+<div class="project-head"><span class="index">Data platform</span><h3>Swiggy</h3><p class="stack">Microsoft Fabric · GitHub · AWS Kafka</p></div>
+<div class="notes"><p>Rolled out Microsoft Fabric and connected AWS Kafka streams for real-time analytics across clouds.</p><ul class="detail-list" role="list">
+<li><span>Rolled out Microsoft Fabric across the organization, partnering cross-functionally with data and analytics teams.</span></li>
+<li><span>Designed Fabric private networking, integrating with existing private infra and provisioning new private endpoints.</span></li>
+<li><span>Built a custom GitHub CI/CD pipeline on Fabric APIs during private preview, ahead of GA deployment tooling.</span></li>
+<li><span>Integrated AWS Kafka streams with Microsoft Fabric, enabling cross-cloud, real-time data ingestion for analytics.</span></li>
+<li><span>Shipped a Copilot agent for Power BI and Fabric-based alerting; built custom GitHub workflows for issue tracking.</span></li>
+</ul></div>
+</div>
+</article>
+</section>
+<section id="experience" class="resume-block wrap" aria-labelledby="experience-heading">
+<h2 id="experience-heading">Experience</h2>
+<div><h3>Cloud Engineer · Mandelbulb Technologies</h3><p class="stack">October 2024 – Present</p>
+<ul class="detail-list" role="list">
+<li><span>Worked on multi-project observability: Grafana, Prometheus, Loki, Zabbix, Azure Monitor, CloudWatch, New Relic.</span></li>
+<li><span>Owned deployments and incident resolution across AKS, Azure Container Apps, App Services and on-prem workloads.</span></li>
+<li><span>Automated log-pipeline and cert-expiry alerts via Azure Monitor and CloudWatch, reducing time-to-detect.</span></li>
+<li><span>Built reusable custom IaC modules in Terraform and ARM templates, cutting environment provisioning time by ~70%.</span></li>
+<li><span>Built CI/CD in Azure DevOps, GitHub Actions and AWS CodePipeline; multi-stage Docker cut image size by up to 60%.</span></li>
+<li><span>Hardened security with Microsoft Defender and Intune MDM; helped migrate AD → Entra ID with conditional access.</span></li>
+<li><span>Set up Kafka event-driven pipelines end to end: topic design, producers/consumers, lag and throughput monitoring.</span></li>
+<li><span>Supported AI workloads and AIOps on Azure AI Foundry: model hosting infra, monitoring and cost control.</span></li>
+<li><span>Helped deploy a RAG chatbot on Azure OpenAI and Azure AI Search: embeddings, vector search, private endpoints.</span></li>
+</ul></div></section>
+<section id="certifications" class="resume-block wrap" aria-labelledby="certifications-heading">
+<h2 id="certifications-heading">Certifications</h2>
+<ul class="credentials" role="list">
+<li><div><strong>AWS Certified Cloud Practitioner</strong><span class="stack">AWS · 2024</span></div><a href="https://www.credly.com/badges/f21b5936-b748-47b3-9314-bba04e815506" aria-label="Verify AWS Certified Cloud Practitioner">Verify</a></li>
+<li><div><strong>Associate Cloud Engineer (ACE)</strong><span class="stack">Google Cloud · 2026</span></div><a href="https://www.credly.com/badges/843fbbf7-76e0-4463-9652-46e40944c0e2" aria-label="Verify Associate Cloud Engineer (ACE)">Verify</a></li>
+<li><div><strong>Azure Administrator Associate</strong><span class="stack">Microsoft · 2026</span></div><a href="https://learn.microsoft.com/api/credentials/share/en-us/PriyanshSingh-5530/79B27C13DF4A6D65?sharingId=7097CC0812BC5227" aria-label="Verify Azure Administrator Associate">Verify</a></li>
+</ul></section>
+<section id="skills" class="resume-block wrap" aria-labelledby="skills-heading">
+<h2 id="skills-heading">Skills</h2>
+<dl class="skills-list">
+<div><dt>Core</dt><dd>Azure, AWS, Linux, hub-and-spoke private networking, VPN, IAM (AD, Entra ID), IaC, CI/CD, HA, observability, RCA, cost optimization, security hardening, HIPAA compliance, GitOps, DevSecOps, SRE, automation.</dd></div>
+<div><dt>Tools &amp; Platforms</dt><dd>AKS, Helm, Docker, Terraform, ARM, Azure DevOps, GitHub Actions, APIM, Key Vault, Grafana, Prometheus, Loki, New Relic, Kafka, Airflow, Airbyte, Superset, Microsoft Fabric, Zabbix, CloudWatch, CodePipeline.</dd></div>
+<div><dt>Languages</dt><dd>Bash, Python, PHP, Node.js, Go, .NET.</dd></div>
+</dl></section>
+<section id="education" class="resume-block wrap" aria-labelledby="education-heading">
+<h2 id="education-heading">Education</h2>
+<div><h3>Swami Keshvanand Institute of Technology</h3><p>B.Tech, Information Technology · June 2024<br>Jaipur, Rajasthan · Cumulative GPA 7.2 / 10</p></div>
+</section>
+</main>
+<footer id="contact" class="dark"><div class="wrap"><h2>Let’s talk.</h2><div class="contact-links"><a href="mailto:priyansh021singh@gmail.com" class="stack">priyansh021singh@gmail.com</a><a href="https://www.linkedin.com/in/priyansh7098/" class="stack">LinkedIn</a><a href="Priyansh_Singh_Resume.pdf" class="stack" download>Résumé</a><span class="stack">Jaipur, Rajasthan</span></div></div></footer>
+
+
+<script>
+  function animateVisibleCharacters(root) {
+    if (typeof root.animate !== "function" || typeof IntersectionObserver !== "function") return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        return node.parentElement.closest("script, style") || !node.textContent.trim()
+          ? NodeFilter.FILTER_REJECT
+          : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+    const characters = [];
+    for (const node of textNodes) {
+      const fragment = document.createDocumentFragment();
+      for (const character of node.textContent) {
+        if (/\s/u.test(character)) {
+          fragment.append(character);
+          continue;
+        }
+        const span = document.createElement("span");
+        span.textContent = character;
+        characters.push(span);
+        fragment.append(span);
+      }
+      node.replaceWith(fragment);
+    }
+
+    const active = new Map();
+    const timers = new Set();
+    const viewportObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) active.get(entry.target)?.cancel();
+      }
+    });
+    let run = 0;
+
+    function schedule(callback, delay) {
+      const timer = setTimeout(() => {
+        timers.delete(timer);
+        callback();
+      }, delay);
+      timers.add(timer);
+    }
+
+    async function animateCharacter(currentRun, previousCharacter) {
+      if (currentRun !== run) return;
+
+      const visible = characters.filter((character) => {
+        if (character === previousCharacter || active.has(character) || character.checkVisibility?.() === false) return false;
+        const rect = character.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 &&
+          rect.bottom > 0 && rect.top < window.innerHeight &&
+          rect.right > 0 && rect.left < window.innerWidth;
+      });
+      if (!visible.length) {
+        schedule(() => animateCharacter(currentRun), 250);
+        return;
+      }
+
+      const character = visible[Math.floor(Math.random() * visible.length)];
+      const red = character.closest(".dark") ? "#ff5366" : "#df102d";
+      const originalColor = getComputedStyle(character).color;
+      const animation = character.animate(
+        [
+          { color: originalColor, easing: "ease-in-out" },
+          { color: red, offset: 0.25 },
+          { color: red, offset: 0.45, easing: "ease-in-out" },
+          { color: originalColor }
+        ],
+        { duration: 1600 + Math.random() * 1200 }
+      );
+      active.set(character, animation);
+      viewportObserver.observe(character);
+      await animation.finished.catch(() => {});
+      if (currentRun !== run) return;
+      viewportObserver.unobserve(character);
+      active.delete(character);
+      animateCharacter(currentRun, character);
+    }
+
+    function restart() {
+      run += 1;
+      timers.forEach(clearTimeout);
+      timers.clear();
+      active.forEach((animation) => animation.cancel());
+      active.clear();
+      viewportObserver.disconnect();
+      if (reducedMotion.matches || document.hidden) return;
+
+      const currentRun = run;
+      const concurrentCount = 10 + Math.floor(Math.random() * 6);
+      for (let index = 0; index < concurrentCount; index += 1) {
+        schedule(() => animateCharacter(currentRun), index * 65);
+      }
+    }
+
+    reducedMotion.addEventListener("change", restart);
+    document.addEventListener("visibilitychange", restart);
+    restart();
+  }
+
+  animateVisibleCharacters(document.body);
+</script>
+</body>
+</html>

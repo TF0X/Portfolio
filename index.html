@@ -468,11 +468,11 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   let nextGlitch;
   let endGlitch;
 
-  function invertScreen() {
+  function invertScreen(duration = 100 + Math.random() * 500) {
     document.documentElement.classList.add("is-glitching");
     endGlitch = setTimeout(() => {
       document.documentElement.classList.remove("is-glitching");
-    }, 100 + Math.random() * 500);
+    }, duration);
     nextGlitch = setTimeout(invertScreen, 30000 + Math.random() * 90000);
   }
 
@@ -481,7 +481,7 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
     clearTimeout(endGlitch);
     document.documentElement.classList.remove("is-glitching");
     if (!glitchMotion.matches && !document.hidden) {
-      nextGlitch = setTimeout(invertScreen, 5000 + Math.random() * 5000);
+      nextGlitch = setTimeout(() => invertScreen(400 + Math.random() * 600), 5000 + Math.random() * 5000);
     }
   }
 

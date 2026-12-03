@@ -34,7 +34,7 @@ h1, .project h3, footer h2 { letter-spacing: -.075em; line-height: .9; }
 h1 { font-size: clamp(3.3rem, 9.6vw, 9rem); margin: .19em 0 .27em; }
 h1 .surname, .project h3 { position: relative; display: block; width: fit-content; }
 h1 .surname { margin-left: 14%; }
-.mirror h3::after, .inversion-line::after {
+.mirror h3::after {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -42,16 +42,15 @@ h1 .surname { margin-left: 14%; }
   background: white;
   mix-blend-mode: difference;
 }
-.inversion-line { position: relative; }
-.inversion-line::after {
-  top: var(--line-top);
-  left: var(--line-start);
-  width: var(--line-width);
-  transform: rotate(var(--line-angle));
+.intro, .project, .resume-block, footer { position: relative; }
+.inversion-line {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background: #fff;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%) rotate(var(--line-angle));
 }
-#healthcare-platform-heading { --line-top: .57em; --line-start: 9%; --line-width: 74%; --line-angle: -6deg; }
-#fyfe-heading { --line-top: .69em; --line-start: 28%; --line-width: 58%; --line-angle: 10deg; }
-#experience-heading { --line-top: .58em; --line-start: 3%; --line-width: 56%; --line-angle: -9deg; }
 h1 .surname::after {
   content: "";
   position: absolute;
@@ -248,7 +247,7 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 <h2 class="work-title wrap" id="work-heading">Selected projects</h2>
 <article class="project" id="healthcare-platform">
 <div class="wrap">
-<div class="project-head"><span class="index">Healthcare infrastructure</span><h3 id="healthcare-platform-heading" class="inversion-line">Healthcare Platform</h3><p class="stack">Azure · AKS · Helm · GitHub Actions</p></div>
+<div class="project-head"><span class="index">Healthcare infrastructure</span><h3 id="healthcare-platform-heading">Healthcare Platform</h3><p class="stack">Azure · AKS · Helm · GitHub Actions</p></div>
 <div class="notes"><p>Rerouted hub-and-spoke traffic for a private healthcare platform, cutting NAT Gateway egress by about 48 TB per month.</p>
 <details class="readme">
 <summary aria-describedby="healthcare-platform-heading"><span class="readme-action"><span class="readme-more">Read more</span><span class="readme-less">Read less</span></span></summary>
@@ -280,7 +279,7 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 </article>
 <article class="project" id="fyfe">
 <div class="wrap">
-<div class="project-head"><span class="index">Retrieval and multi-agent AI</span><h3 id="fyfe-heading" class="inversion-line">Fyfe · AI Chatbot</h3><p class="stack">Azure OpenAI · Azure AI Search · APIM · Grafana</p></div>
+<div class="project-head"><span class="index">Retrieval and multi-agent AI</span><h3 id="fyfe-heading">Fyfe · AI Chatbot</h3><p class="stack">Azure OpenAI · Azure AI Search · APIM · Grafana</p></div>
 <div class="notes"><p>Built three chatbots on a shared platform for proposal generation, review, and knowledge search.</p>
 <details class="readme">
 <summary aria-describedby="fyfe-heading"><span class="readme-action"><span class="readme-more">Read more</span><span class="readme-less">Read less</span></span></summary>
@@ -313,7 +312,7 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 </article>
 </section>
 <section id="experience" class="resume-block wrap" aria-labelledby="experience-heading">
-<h2 id="experience-heading" class="inversion-line">Mandelbulb Technology</h2>
+<h2 id="experience-heading">Mandelbulb Technology</h2>
 <div><h3>Cloud Engineer</h3><p class="stack">October 2024 – Present</p>
 <details class="readme">
 <summary aria-describedby="experience-heading"><span class="readme-action"><span class="readme-more">Read more</span><span class="readme-less">Read less</span></span></summary>
@@ -348,6 +347,21 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 
 
 <script>
+  const lineSections = [...document.querySelectorAll(".intro, .project, .resume-block, footer")];
+  const lineRange = (min, max) => min + Math.random() * (max - min);
+  for (let index = 0; index < 3 && lineSections.length; index += 1) {
+    const [section] = lineSections.splice(Math.floor(Math.random() * lineSections.length), 1);
+    const line = document.createElement("span");
+    line.className = "inversion-line";
+    line.setAttribute("aria-hidden", "true");
+    line.style.left = `${lineRange(24, 76)}%`;
+    line.style.top = `${lineRange(18, 82)}%`;
+    line.style.width = `${lineRange(12, 44)}%`;
+    line.style.height = `${lineRange(2, 12)}px`;
+    line.style.setProperty("--line-angle", `${lineRange(-30, 30)}deg`);
+    section.append(line);
+  }
+
   function animateVisibleCharacters(root) {
     if (typeof root.animate !== "function" || typeof IntersectionObserver !== "function") return;
 

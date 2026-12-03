@@ -214,8 +214,19 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   inset-inline: -100vw;
   top: 57%;
   width: auto;
-  height: clamp(11px, 1.45vw, 24px);
+  height: clamp(20px, 2.6vw, 44px);
   transform: rotate(-8deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.is-glitching::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: #fff;
+    mix-blend-mode: difference;
+  }
 }
 </style>
 </head>
@@ -452,6 +463,31 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 
   const phoneLayout = window.matchMedia("(max-width: 50rem)").matches;
   animateVisibleCharacters(phoneLayout ? document.querySelector("#name") : document.body);
+
+  const glitchMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let nextGlitch;
+  let endGlitch;
+
+  function invertScreen() {
+    document.documentElement.classList.add("is-glitching");
+    endGlitch = setTimeout(() => {
+      document.documentElement.classList.remove("is-glitching");
+    }, 100 + Math.random() * 500);
+    nextGlitch = setTimeout(invertScreen, 30000);
+  }
+
+  function scheduleScreenGlitch() {
+    clearTimeout(nextGlitch);
+    clearTimeout(endGlitch);
+    document.documentElement.classList.remove("is-glitching");
+    if (!glitchMotion.matches && !document.hidden) {
+      nextGlitch = setTimeout(invertScreen, 5000 + Math.random() * 5000);
+    }
+  }
+
+  glitchMotion.addEventListener("change", scheduleScreenGlitch);
+  document.addEventListener("visibilitychange", scheduleScreenGlitch);
+  scheduleScreenGlitch();
 </script>
 </body>
 </html>

@@ -42,15 +42,6 @@ h1 .surname { margin-left: 14%; }
   background: white;
   mix-blend-mode: difference;
 }
-.intro, .project, .resume-block, footer { position: relative; }
-.inversion-line {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  background: #fff;
-  mix-blend-mode: difference;
-  transform: translate(-50%, -50%) rotate(var(--line-angle));
-}
 h1 .surname::after {
   content: "";
   position: absolute;
@@ -347,21 +338,6 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 
 
 <script>
-  const lineSections = [...document.querySelectorAll(".intro, .project, .resume-block, footer")];
-  const lineRange = (min, max) => min + Math.random() * (max - min);
-  for (let index = 0; index < 3 && lineSections.length; index += 1) {
-    const [section] = lineSections.splice(Math.floor(Math.random() * lineSections.length), 1);
-    const line = document.createElement("span");
-    line.className = "inversion-line";
-    line.setAttribute("aria-hidden", "true");
-    line.style.left = `${lineRange(24, 76)}%`;
-    line.style.top = `${lineRange(18, 82)}%`;
-    line.style.width = `${lineRange(12, 44)}%`;
-    line.style.height = `${lineRange(2, 12)}px`;
-    line.style.setProperty("--line-angle", `${lineRange(-30, 30)}deg`);
-    section.append(line);
-  }
-
   function animateVisibleCharacters(root) {
     if (typeof root.animate !== "function" || typeof IntersectionObserver !== "function") return;
 

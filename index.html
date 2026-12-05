@@ -301,33 +301,59 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   .contact-links a:nth-child(2) { margin-inline-start: clamp(.9rem, 6vw, 2.6rem); }
 }
 html.theme-inverted { filter: invert(1); }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+}
+html { scroll-padding-top: 5.5rem; }
 .theme-toggle {
   flex: 0 0 auto;
   align-items: center;
-  gap: .35rem;
-  min-height: 1.75rem;
-  font: bold .8125rem/1.1 var(--mono);
+  gap: .45rem;
+  min-height: 44px;
   padding: 0;
   color: inherit;
   background: transparent;
   border: 0;
   cursor: pointer;
+  font: bold .8125rem/1.1 var(--mono);
 }
 .theme-toggle:not([hidden]) { display: inline-flex; }
-.theme-toggle::before {
+.theme-label { position: relative; isolation: isolate; background: var(--paper); }
+.theme-label::after {
   content: "";
-  display: block;
-  flex: none;
-  width: .75rem;
-  aspect-ratio: 1;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  mix-blend-mode: difference;
+  clip-path: polygon(0 0, 100% 0, 100% var(--strip-right, 48%), 0 var(--strip-left, 58%));
+  pointer-events: none;
 }
-.theme-toggle[aria-pressed="true"]::before { transform: rotate(180deg); }
-.theme-toggle:hover::before { outline: 1px solid currentColor; outline-offset: 2px; }
+.theme-track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 2rem;
+  height: .95rem;
+  padding: .125rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+}
+.theme-track::before {
+  content: "";
+  width: .58rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  border-radius: 50%;
+}
+.theme-toggle[aria-checked="true"] .theme-track::before { transform: translateX(1rem); }
+@media (prefers-reduced-motion: no-preference) {
+  .theme-track::before { transition: transform .18s ease; }
+}
 @media (max-width: 50rem) {
-  .theme-toggle { min-height: 44px; }
+  html { scroll-padding-top: 3.5rem; }
 }
 @media (max-width: 26rem) {
   header { gap: .4rem; }
@@ -338,15 +364,17 @@ html.theme-inverted { filter: invert(1); }
     flex-basis: 2.25rem;
     flex-direction: column;
     justify-content: center;
-    gap: .2rem;
+    gap: .15rem;
     font-size: .75rem;
   }
 }
 </style>
 </head>
 <body id="top">
+<div class="topbar">
+<header class="wrap"><a class="brand" href="#top" aria-label="Priyansh Singh home">PS.</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Mandelbulb</a><a href="#contact">Contact</a></nav><button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false" hidden><span class="theme-label">Dark mode</span><span class="theme-track" aria-hidden="true"></span></button></header>
+</div>
 <div class="intro">
-<header class="wrap"><a class="brand" href="#top" aria-label="Priyansh Singh home">PS.</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Mandelbulb</a><a href="#contact">Contact</a></nav><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>Dark mode</button></header>
 <section class="hero wrap" aria-labelledby="name">
 <div class="hero-copy">
 <p class="kicker">Cloud &amp; DevOps Engineer</p>
@@ -487,11 +515,14 @@ html.theme-inverted { filter: invert(1); }
 <script>
   const themeToggle = document.querySelector(".theme-toggle");
   const portfolioRoot = document.documentElement;
-  themeToggle.setAttribute("aria-pressed", String(portfolioRoot.classList.contains("theme-inverted")));
+  themeToggle.setAttribute("aria-checked", String(portfolioRoot.classList.contains("theme-inverted")));
+  const themeLabel = themeToggle.querySelector(".theme-label");
+  themeLabel.style.setProperty("--strip-left", `${38 + Math.random() * 24}%`);
+  themeLabel.style.setProperty("--strip-right", `${38 + Math.random() * 24}%`);
   themeToggle.hidden = false;
   themeToggle.addEventListener("click", () => {
     const inverted = portfolioRoot.classList.toggle("theme-inverted");
-    themeToggle.setAttribute("aria-pressed", String(inverted));
+    themeToggle.setAttribute("aria-checked", String(inverted));
     try {
       localStorage.setItem("portfolio-dark-mode", inverted ? "on" : "off");
     } catch {}

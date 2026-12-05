@@ -303,6 +303,7 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   .contact-links a:nth-child(2) { margin-inline-start: clamp(.9rem, 6vw, 2.6rem); }
 }
 html.theme-inverted { filter: invert(1); }
+/* Tilt disabled; preserved for later.
 html.tilt-active { height: 100%; overflow: hidden; }
 html.tilt-active body {
   height: 100%;
@@ -323,6 +324,7 @@ html.tilt-active body {
   font: bold .75rem var(--mono);
 }
 .tilt-enable[hidden] { display: none; }
+*/
 .theme-toggle {
   flex: 0 0 auto;
   align-items: center;
@@ -577,6 +579,7 @@ html.tilt-active body {
     } catch {}
   });
 
+  /* Tilt disabled; preserved for later.
   // Rotate a viewport-sized native scroll container, including its sticky header.
   const tiltMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const tiltDevice = matchMedia("(pointer: coarse)");
@@ -682,6 +685,8 @@ html.tilt-active body {
       });
     } else { startTilt(); }
   }
+
+  */
 
   function animateVisibleCharacters(root) {
     if (typeof root.animate !== "function" || typeof IntersectionObserver !== "function") return;

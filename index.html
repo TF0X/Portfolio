@@ -142,7 +142,20 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   font: bold .8125rem/1.4 var(--mono);
 }
 .readme summary::-webkit-details-marker { display: none; }
-.readme-action { border: 1px solid #b3162b; padding: .3rem .6rem; }
+.readme-action {
+  border: 1px solid #b3162b;
+  padding: .3rem .6rem;
+  background-image: linear-gradient(112deg, #b3162b14 27%, #b3162b42 50%, #b3162b14 73%);
+  background-size: 240% 100%;
+  background-position: 50% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .readme-action { animation: readme-wave 4.2s ease-in-out infinite alternate; }
+}
+@keyframes readme-wave {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
 .readme summary:hover .readme-action { text-decoration: underline; }
 .readme-less, .readme[open] .readme-more { display: none; }
 .readme[open] .readme-less { display: inline; }

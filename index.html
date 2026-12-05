@@ -6,6 +6,13 @@
 <meta name="description" content="Priyansh Singh’s Cloud and DevOps engineering portfolio.">
 <title>Priyansh Singh — Cloud &amp; DevOps</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@700&amp;display=swap">
+<script>
+  try {
+    if (localStorage.getItem("portfolio-dark-mode") === "on") {
+      document.documentElement.classList.add("theme-inverted");
+    }
+  } catch {}
+</script>
 <style>
 :root {
   color-scheme: light;
@@ -293,11 +300,38 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   .credentials, .skills-list, .education-detail, .contact-details { font-size: .84375rem; }
   .contact-links a:nth-child(2) { margin-inline-start: clamp(.9rem, 6vw, 2.6rem); }
 }
+html.theme-inverted { filter: invert(1); }
+.theme-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.theme-toggle::before {
+  content: "";
+  display: block;
+  width: .9rem;
+  aspect-ratio: 1;
+  margin: auto;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.theme-toggle[aria-pressed="true"]::before { transform: rotate(180deg); }
+.theme-toggle:hover { border-color: currentColor; }
+@media (max-width: 26rem) {
+  header { display: grid; grid-template-columns: 1fr auto; gap: 0 .5rem; }
+  header nav { grid-column: 1 / -1; grid-row: 2; }
+  .theme-toggle { grid-column: 2; grid-row: 1; }
+}
 </style>
 </head>
 <body id="top">
 <div class="intro">
-<header class="wrap"><a class="brand" href="#top" aria-label="Priyansh Singh home">PS.</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Mandelbulb</a><a href="#contact">Contact</a></nav></header>
+<header class="wrap"><a class="brand" href="#top" aria-label="Priyansh Singh home">PS.</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Mandelbulb</a><a href="#contact">Contact</a></nav><button class="theme-toggle" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="false" hidden></button></header>
 <section class="hero wrap" aria-labelledby="name">
 <div class="hero-copy">
 <p class="kicker">Cloud &amp; DevOps Engineer</p>
@@ -436,6 +470,18 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 
 
 <script>
+  const themeToggle = document.querySelector(".theme-toggle");
+  const portfolioRoot = document.documentElement;
+  themeToggle.setAttribute("aria-pressed", String(portfolioRoot.classList.contains("theme-inverted")));
+  themeToggle.hidden = false;
+  themeToggle.addEventListener("click", () => {
+    const inverted = portfolioRoot.classList.toggle("theme-inverted");
+    themeToggle.setAttribute("aria-pressed", String(inverted));
+    try {
+      localStorage.setItem("portfolio-dark-mode", inverted ? "on" : "off");
+    } catch {}
+  });
+
   function animateVisibleCharacters(root) {
     if (typeof root.animate !== "function" || typeof IntersectionObserver !== "function") return;
 

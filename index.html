@@ -23,7 +23,7 @@ a:hover { color: var(--muted); }
 .wrap { width: min(88%, 76rem); margin-inline: auto; }
 .dark { color: var(--paper); background: var(--ink); --muted: #bdbdbd; --line: #5e5e5e; }
 header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
-nav, .contact-links { display: flex; flex-wrap: wrap; gap: .65rem clamp(1rem, 3vw, 2.75rem); }
+nav { display: flex; flex-wrap: wrap; gap: .65rem clamp(1rem, 3vw, 2.75rem); }
 nav a, .brand { text-decoration: none; font: bold .875rem var(--mono); }
 nav a:hover { text-decoration: underline; }
 .brand, .kicker, .stack, .index { color: var(--muted); }
@@ -121,16 +121,46 @@ h1 .surname::after {
   color: var(--muted);
 }
 .resume-block h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 3rem); letter-spacing: -.06em; line-height: 1; }
-.credentials li { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding-block: .65rem; }
-.credentials .stack { display: block; }
+.credentials li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  padding-block: .65rem;
+}
+.credentials .stack { display: block; margin-top: .2rem; }
+.credentials a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .35rem; }
 .skills-list { margin: 0; }
-.skills-list div + div { margin-top: .75rem; }
-dt { font-weight: bold; }
-dd { margin: .2rem 0 0; }
+.skills-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  gap: .35rem 1rem;
+  padding-block: .75rem;
+  border-top: 1px solid var(--line);
+}
+.skills-list dt { font-weight: bold; }
+.skills-list dd { margin: 0; }
+.education-detail p { margin: 0; }
+.education-detail .stack { margin-top: .35rem; }
 footer { padding-block: 3rem; }
 footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
-.contact-links { border-top: 1px solid var(--line); padding-top: 1rem; }
-.contact-links .stack { color: inherit; overflow-wrap: anywhere; }
+.contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 2rem;
+  border-top: 1px solid var(--line);
+  padding-top: .4rem;
+}
+.contact-links { display: flex; flex-wrap: wrap; column-gap: clamp(1rem, 3vw, 2rem); }
+.contact-links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; overflow-wrap: anywhere; }
+.contact-location { margin: .35rem 0 0; }
+@media (max-width: 34rem) {
+  .skills-list > div { grid-template-columns: minmax(0, 1fr); }
+  .contact-links { width: 100%; }
+  .contact-links a:first-child { flex-basis: 100%; }
+}
 .readme { margin-top: .65rem; }
 .readme summary {
   display: flex;
@@ -217,10 +247,7 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   .detail-list li:last-child { border-bottom: 0; }
   .detail-list li::before { font-family: var(--mono); }
   .credentials li { padding-block: .35rem; }
-  .credentials a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .3rem; }
   footer { padding-block: 2rem; }
-  .contact-links { gap: .15rem 1rem; padding-top: .5rem; }
-  .contact-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 #internal-ai-chatbot { overflow-x: clip; }
 #internal-ai-chatbot-heading::after {
@@ -350,9 +377,12 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 <section id="certifications" class="resume-block wrap" aria-labelledby="certifications-heading">
 <h2 id="certifications-heading">Certifications</h2>
 <ul class="credentials" role="list">
-<li><div><strong>AWS Certified Cloud Practitioner</strong><span class="stack">AWS · 2024</span></div><a href="https://www.credly.com/badges/f21b5936-b748-47b3-9314-bba04e815506" aria-label="Verify AWS Certified Cloud Practitioner">Verify</a></li>
-<li><div><strong>Associate Cloud Engineer (ACE)</strong><span class="stack">Google Cloud · 2026</span></div><a href="https://www.credly.com/badges/843fbbf7-76e0-4463-9652-46e40944c0e2" aria-label="Verify Associate Cloud Engineer (ACE)">Verify</a></li>
-<li><div><strong>Azure Administrator Associate</strong><span class="stack">Microsoft · 2026</span></div><a href="https://learn.microsoft.com/api/credentials/share/en-us/PriyanshSingh-5530/79B27C13DF4A6D65?sharingId=7097CC0812BC5227" aria-label="Verify Azure Administrator Associate">Verify</a></li>
+<li><div><strong>AWS Certified Cloud Practitioner</strong>
+<span class="stack">AWS · 2024</span></div><a href="https://www.credly.com/badges/f21b5936-b748-47b3-9314-bba04e815506" aria-label="Verify AWS Certified Cloud Practitioner">Verify</a></li>
+<li><div><strong>Associate Cloud Engineer (ACE)</strong>
+<span class="stack">Google Cloud · 2026</span></div><a href="https://www.credly.com/badges/843fbbf7-76e0-4463-9652-46e40944c0e2" aria-label="Verify Associate Cloud Engineer (ACE)">Verify</a></li>
+<li><div><strong>Azure Administrator Associate</strong>
+<span class="stack">Microsoft · 2026</span></div><a href="https://learn.microsoft.com/api/credentials/share/en-us/PriyanshSingh-5530/79B27C13DF4A6D65?sharingId=7097CC0812BC5227" aria-label="Verify Azure Administrator Associate">Verify</a></li>
 </ul></section>
 <section id="skills" class="resume-block wrap" aria-labelledby="skills-heading">
 <h2 id="skills-heading">Skills</h2>
@@ -363,10 +393,21 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 </dl></section>
 <section id="education" class="resume-block wrap" aria-labelledby="education-heading">
 <h2 id="education-heading">Education</h2>
-<div><h3>Swami Keshvanand Institute of Technology</h3><p>B.Tech, Information Technology · June 2024<br>Jaipur, Rajasthan · Cumulative GPA 7.2 / 10</p></div>
+<div class="education-detail">
+<h3>Swami Keshvanand Institute of Technology</h3>
+<p>B.Tech, Information Technology · June 2024</p>
+<p class="stack">Jaipur, Rajasthan · Cumulative GPA 7.2 / 10</p>
+</div>
 </section>
 </main>
-<footer id="contact" class="dark"><div class="wrap"><h2>Let’s talk.</h2><div class="contact-links"><a href="mailto:priyansh021singh@gmail.com" class="stack">priyansh021singh@gmail.com</a><a href="https://www.linkedin.com/in/priyansh7098/" class="stack">LinkedIn</a><a href="Priyansh_Singh_Resume.pdf" class="stack" download>Résumé</a><span class="stack">Jaipur, Rajasthan</span></div></div></footer>
+<footer id="contact" class="dark"><div class="wrap"><h2>Let’s talk.</h2><div class="contact-details">
+<div class="contact-links">
+<a href="mailto:priyansh021singh@gmail.com" class="stack">priyansh021singh@gmail.com</a>
+<a href="https://www.linkedin.com/in/priyansh7098/" class="stack">LinkedIn</a>
+<a href="Priyansh_Singh_Resume.pdf" class="stack" download>Résumé</a>
+</div>
+<p class="stack contact-location">Jaipur, Rajasthan</p>
+</div></div></footer>
 
 
 <script>

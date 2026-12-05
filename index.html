@@ -330,9 +330,9 @@ html { scroll-padding-top: 6rem; }
   background: #fff;
   mix-blend-mode: difference;
   clip-path: polygon(
-    var(--mode-cut-left, 0%) var(--mode-cut-top-left, 26%),
-    var(--mode-cut-right, 100%) var(--mode-cut-top-right, 8%),
-    86% var(--mode-cut-bottom, 92%),
+    var(--mode-cut-left, 0%) var(--mode-cut-top-left, 76%),
+    var(--mode-cut-right, 100%) var(--mode-cut-top-right, 67%),
+    86% var(--mode-cut-bottom, 100%),
     7% 100%
   );
   pointer-events: none;
@@ -525,9 +525,9 @@ html { scroll-padding-top: 6rem; }
   const themeMode = themeToggle.querySelector(".theme-mode");
   themeMode.style.setProperty("--mode-cut-left", `${Math.random() * 11}%`);
   themeMode.style.setProperty("--mode-cut-right", `${88 + Math.random() * 12}%`);
-  themeMode.style.setProperty("--mode-cut-top-left", `${18 + Math.random() * 22}%`);
-  themeMode.style.setProperty("--mode-cut-top-right", `${Math.random() * 26}%`);
-  themeMode.style.setProperty("--mode-cut-bottom", `${79 + Math.random() * 19}%`);
+  themeMode.style.setProperty("--mode-cut-top-left", `${72 + Math.random() * 9}%`);
+  themeMode.style.setProperty("--mode-cut-top-right", `${65 + Math.random() * 9}%`);
+  themeMode.style.setProperty("--mode-cut-bottom", `${95 + Math.random() * 5}%`);
   themeToggle.hidden = false;
   themeToggle.addEventListener("click", () => {
     const inverted = portfolioRoot.classList.toggle("theme-inverted");

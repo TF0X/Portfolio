@@ -337,19 +337,17 @@ html.theme-inverted { filter: invert(1); }
 }
 .theme-toggle:not([hidden]) { display: inline-flex; }
 .theme-label { max-width: 100%; padding-block-end: .25rem; }
-.theme-mode { position: relative; display: inline-block; }
+.theme-mode { position: relative; display: inline-block; padding: .3em .55em; }
 .theme-mode::after {
   content: "";
   position: absolute;
-  inset-inline: -2px;
-  top: calc(100% + 1px);
-  height: 4px;
+  inset: 0;
   background: #fff;
   mix-blend-mode: difference;
   clip-path: polygon(
-    var(--mode-cut-left, 0%) var(--mode-cut-top-left, 29%),
+    var(--mode-cut-left, 0%) var(--mode-cut-top-left, 8%),
     var(--mode-cut-right, 100%) var(--mode-cut-top-right, 4%),
-    86% var(--mode-cut-bottom, 100%),
+    94% var(--mode-cut-bottom, 100%),
     7% 100%
   );
   pointer-events: none;
@@ -541,10 +539,10 @@ html.theme-inverted { filter: invert(1); }
   const portfolioRoot = document.documentElement;
   themeToggle.setAttribute("aria-checked", String(portfolioRoot.classList.contains("theme-inverted")));
   const themeMode = themeToggle.querySelector(".theme-mode");
-  themeMode.style.setProperty("--mode-cut-left", `${Math.random() * 11}%`);
-  themeMode.style.setProperty("--mode-cut-right", `${88 + Math.random() * 12}%`);
-  themeMode.style.setProperty("--mode-cut-top-left", `${16 + Math.random() * 30}%`);
-  themeMode.style.setProperty("--mode-cut-top-right", `${Math.random() * 28}%`);
+  themeMode.style.setProperty("--mode-cut-left", `${Math.random() * 5}%`);
+  themeMode.style.setProperty("--mode-cut-right", `${95 + Math.random() * 5}%`);
+  themeMode.style.setProperty("--mode-cut-top-left", `${4 + Math.random() * 6}%`);
+  themeMode.style.setProperty("--mode-cut-top-right", `${Math.random() * 8}%`);
   themeMode.style.setProperty("--mode-cut-bottom", `${95 + Math.random() * 5}%`);
   themeToggle.hidden = false;
   themeToggle.addEventListener("click", () => {

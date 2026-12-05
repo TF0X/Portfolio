@@ -303,26 +303,24 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   .contact-links a:nth-child(2) { margin-inline-start: clamp(.9rem, 6vw, 2.6rem); }
 }
 html.theme-inverted { filter: invert(1); }
-.tilt-waterline {
-  position: fixed;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  mix-blend-mode: difference;
+html.tilt-active { height: 100%; overflow: hidden; }
+html.tilt-active body {
+  height: 100%;
+  overflow: hidden auto;
+  scroll-padding-top: 8rem;
+  rotate: var(--page-tilt, 0deg);
+  transform-origin: center;
 }
-.tilt-waterline::before, .tilt-waterline::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 4px;
-  background: #fff;
-  transition: top .16s ease-out;
+.tilt-enable {
+  display: block;
+  margin: .25rem auto;
+  padding: .4rem .7rem;
+  border: 1px solid currentColor;
+  color: inherit;
+  background: var(--paper);
+  font: bold .75rem var(--mono);
 }
-.tilt-waterline::before { left: 0; top: calc(68% - var(--water-rise, 0px)); }
-.tilt-waterline::after { right: 0; top: calc(68% + var(--water-rise, 0px)); }
-@media (prefers-reduced-motion: reduce) {
-  .tilt-waterline { display: none; }
-}
+.tilt-enable[hidden] { display: none; }
 .theme-toggle {
   flex: 0 0 auto;
   align-items: center;
@@ -416,7 +414,7 @@ html.theme-inverted { filter: invert(1); }
 </style>
 </head>
 <body id="top">
-<div class="tilt-waterline" aria-hidden="true" hidden></div>
+
 <div class="topbar">
 <header class="wrap"><a class="brand" href="#top" aria-label="Priyansh Singh home">PS.</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Mandelbulb</a><a href="#contact">Contact</a></nav><button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false" hidden><span class="theme-label">Dark <span class="theme-mode">mode</span></span><span class="theme-track" aria-hidden="true"></span></button></header>
 </div>
@@ -577,26 +575,80 @@ html.theme-inverted { filter: invert(1); }
     } catch {}
   });
 
-  const waterline = document.querySelector(".tilt-waterline");
-  const waterMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  window.addEventListener("deviceorientation", ({ beta, gamma }) => {
-    if (waterMotion.matches || !Number.isFinite(beta) || !Number.isFinite(gamma)) return;
-
+  // Rotate a viewport-sized native scroll container, including its sticky header.
+  const tiltMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const tiltDevice = matchMedia("(pointer: coarse)");
+  let tiltTarget = 0;
+  let tiltCurrent = 0;
+  let tiltFrame = 0;
+  let tiltReady = false;
+  function settleTilt() {
+    tiltCurrent += (tiltTarget - tiltCurrent) * .12;
+    if (Math.abs(tiltTarget - tiltCurrent) < .02) tiltCurrent = tiltTarget;
+    document.body.style.setProperty("--page-tilt", `${tiltCurrent.toFixed(3)}deg`);
+    tiltFrame = tiltCurrent === tiltTarget ? 0 : requestAnimationFrame(settleTilt);
+  }
+  function resetTilt() {
+    cancelAnimationFrame(tiltFrame);
+    tiltFrame = 0;
+    tiltCurrent = tiltTarget = 0;
+    const wasActive = document.documentElement.classList.contains("tilt-active");
+    const position = document.body.scrollTop;
+    document.documentElement.classList.remove("tilt-active");
+    if (wasActive) window.scrollTo(0, position);
+    document.body.style.removeProperty("--page-tilt");
+  }
+  function handleTilt({ beta, gamma }) {
+    if (tiltMotion.matches || !tiltDevice.matches || document.hidden ||
+        !Number.isFinite(beta) || !Number.isFinite(gamma)) return;
     const radians = Math.PI / 180;
     const pitch = beta * radians;
     const roll = gamma * radians;
     const rotation = (screen.orientation?.angle ?? window.orientation ?? 0) * radians;
     const gravityX = -Math.cos(pitch) * Math.sin(roll);
     const gravityY = Math.sin(pitch);
-    if (Math.hypot(gravityX, gravityY) < 0.15) return;
-
     const screenX = gravityX * Math.cos(rotation) + gravityY * Math.sin(rotation);
     const screenY = gravityY * Math.cos(rotation) - gravityX * Math.sin(rotation);
-    const slope = Math.max(-0.8, Math.min(0.8, -screenX / Math.max(0.1, Math.abs(screenY))));
-    const rise = Math.max(-innerHeight * 0.25, Math.min(innerHeight * 0.25, slope * innerWidth / 2));
-    waterline.style.setProperty("--water-rise", `${rise.toFixed(1)}px`);
-    waterline.hidden = false;
-  }, { passive: true });
+    // Flat phones have no stable in-screen gravity direction.
+    if (Math.hypot(screenX, screenY) < .2) { resetTilt(); return; }
+    const angle = Math.atan2(-screenX, screenY) / radians;
+    // Limit extreme turns so the long document remains usable.
+    tiltTarget = Math.max(-25, Math.min(25, angle));
+    if (!document.documentElement.classList.contains("tilt-active")) {
+      const position = scrollY;
+      document.documentElement.classList.add("tilt-active");
+      document.body.scrollTop = position;
+    }
+    if (!tiltFrame) tiltFrame = requestAnimationFrame(settleTilt);
+  }
+  function startTilt() {
+    if (tiltReady) return;
+    tiltReady = true;
+    window.addEventListener("deviceorientation", handleTilt, { passive: true });
+  }
+  screen.orientation?.addEventListener("change", resetTilt);
+  tiltMotion.addEventListener("change", resetTilt);
+  tiltDevice.addEventListener("change", resetTilt);
+  document.addEventListener("visibilitychange", resetTilt);
+  if ("DeviceOrientationEvent" in window && tiltDevice.matches && !tiltMotion.matches) {
+    if (typeof DeviceOrientationEvent.requestPermission === "function") {
+      const enableTilt = document.createElement("button");
+      enableTilt.className = "tilt-enable";
+      enableTilt.type = "button";
+      enableTilt.textContent = "Enable tilt";
+      document.querySelector(".topbar").append(enableTilt);
+      enableTilt.addEventListener("click", async () => {
+        try {
+          if (await DeviceOrientationEvent.requestPermission() === "granted") {
+            startTilt();
+            enableTilt.remove();
+          } else {
+            enableTilt.textContent = "Tilt permission denied";
+          }
+        } catch { enableTilt.textContent = "Tilt unavailable"; }
+      });
+    } else { startTilt(); }
+  }
 
   function animateVisibleCharacters(root) {
     if (typeof root.animate !== "function" || typeof IntersectionObserver !== "function") return;

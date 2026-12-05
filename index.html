@@ -308,7 +308,9 @@ html.tilt-active body {
   height: 100%;
   overflow: hidden auto;
   scroll-padding-top: 8rem;
+  translate: var(--gravity-x, 0px) var(--gravity-y, 0px);
   rotate: var(--page-tilt, 0deg);
+  scale: var(--gravity-scale, 1);
   transform-origin: center;
 }
 .tilt-enable {
@@ -582,11 +584,38 @@ html.tilt-active body {
   let tiltCurrent = 0;
   let tiltFrame = 0;
   let tiltReady = false;
+  function paintGravity() {
+    const angle = tiltCurrent * Math.PI / 180;
+    const sine = Math.sin(angle);
+    const cosine = Math.cos(angle);
+    const width = document.documentElement.clientWidth;
+    const height = document.documentElement.clientHeight;
+    const rotatedWidth = width * Math.abs(cosine) + height * Math.abs(sine);
+    const rotatedHeight = width * Math.abs(sine) + height * Math.abs(cosine);
+    const scale = Math.min(1, width / rotatedWidth, height / rotatedHeight);
+    const spaceX = Math.max(0, (width - rotatedWidth * scale) / 2);
+    const spaceY = Math.max(0, (height - rotatedHeight * scale) / 2);
+    // Move the fitted page along gravity until it meets the lower screen edge.
+    const downX = -sine;
+    const downY = cosine;
+    const travel = Math.min(
+      spaceX > .01 && Math.abs(downX) > .001 ? spaceX / Math.abs(downX) : Infinity,
+      spaceY > .01 && Math.abs(downY) > .001 ? spaceY / Math.abs(downY) : Infinity
+    );
+    const distance = Number.isFinite(travel) ? travel : 0;
+    const style = document.body.style;
+    style.setProperty("--page-tilt", `${tiltCurrent.toFixed(3)}deg`);
+    style.setProperty("--gravity-scale", scale.toFixed(6));
+    style.setProperty("--gravity-x", `${Math.max(-spaceX, Math.min(spaceX, downX * distance)).toFixed(3)}px`);
+    style.setProperty("--gravity-y", `${Math.max(-spaceY, Math.min(spaceY, downY * distance)).toFixed(3)}px`);
+  }
   function settleTilt() {
-    tiltCurrent += (tiltTarget - tiltCurrent) * .12;
-    if (Math.abs(tiltTarget - tiltCurrent) < .02) tiltCurrent = tiltTarget;
-    document.body.style.setProperty("--page-tilt", `${tiltCurrent.toFixed(3)}deg`);
-    tiltFrame = tiltCurrent === tiltTarget ? 0 : requestAnimationFrame(settleTilt);
+    // Take the shortest path across the -180/180 sensor boundary.
+    const delta = ((tiltTarget - tiltCurrent + 540) % 360 + 360) % 360 - 180;
+    tiltCurrent += Math.abs(delta) < .02 ? delta : delta * .12;
+    tiltCurrent = ((tiltCurrent + 180) % 360 + 360) % 360 - 180;
+    paintGravity();
+    tiltFrame = Math.abs(delta) < .02 ? 0 : requestAnimationFrame(settleTilt);
   }
   function resetTilt() {
     cancelAnimationFrame(tiltFrame);
@@ -596,7 +625,9 @@ html.tilt-active body {
     const position = document.body.scrollTop;
     document.documentElement.classList.remove("tilt-active");
     if (wasActive) window.scrollTo(0, position);
-    document.body.style.removeProperty("--page-tilt");
+    for (const property of ["--page-tilt", "--gravity-scale", "--gravity-x", "--gravity-y"]) {
+      document.body.style.removeProperty(property);
+    }
   }
   function handleTilt({ beta, gamma }) {
     if (tiltMotion.matches || !tiltDevice.matches || document.hidden ||
@@ -612,8 +643,7 @@ html.tilt-active body {
     // Flat phones have no stable in-screen gravity direction.
     if (Math.hypot(screenX, screenY) < .2) { resetTilt(); return; }
     const angle = Math.atan2(-screenX, screenY) / radians;
-    // Limit extreme turns so the long document remains usable.
-    tiltTarget = Math.max(-25, Math.min(25, angle));
+    tiltTarget = angle;
     if (!document.documentElement.classList.contains("tilt-active")) {
       const position = scrollY;
       document.documentElement.classList.add("tilt-active");
@@ -626,6 +656,9 @@ html.tilt-active body {
     tiltReady = true;
     window.addEventListener("deviceorientation", handleTilt, { passive: true });
   }
+  window.addEventListener("resize", () => {
+    if (document.documentElement.classList.contains("tilt-active")) paintGravity();
+  }, { passive: true });
   screen.orientation?.addEventListener("change", resetTilt);
   tiltMotion.addEventListener("change", resetTilt);
   tiltDevice.addEventListener("change", resetTilt);

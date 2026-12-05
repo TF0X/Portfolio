@@ -300,7 +300,26 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   .credentials, .skills-list, .education-detail, .contact-details { font-size: .84375rem; }
   .contact-links a:nth-child(2) { margin-inline-start: clamp(.9rem, 6vw, 2.6rem); }
 }
-html.theme-inverted { filter: invert(1); }
+html.theme-inverted {
+  color-scheme: dark;
+  --paper: #141414;
+  --ink: #f2f2f2;
+  --muted: #bcbcbc;
+  --line: #575757;
+}
+.theme-inverted .dark {
+  color: var(--ink);
+  background: #222;
+  --muted: #c6c6c6;
+  --line: #666;
+}
+.theme-inverted #healthcare-platform { background: #1b1b1b; }
+.theme-inverted .readme-action {
+  border-color: #ff6679;
+  background-image: linear-gradient(112deg, #ff667918 27%, #ff66793b 50%, #ff667918 73%);
+}
+.theme-inverted #internal-ai-chatbot-heading::after { height: clamp(8px, 1.1vw, 18px); }
+html.theme-inverted.is-glitching::after { opacity: .18; }
 .topbar {
   position: sticky;
   top: 0;
@@ -600,7 +619,7 @@ html { scroll-padding-top: 6rem; }
       }
 
       const character = visible[Math.floor(Math.random() * visible.length)];
-      const red = character.closest(".dark") ? "#ff5366" : "#df102d";
+      const red = portfolioRoot.classList.contains("theme-inverted") || character.closest(".dark") ? "#ff6679" : "#df102d";
       const originalColor = getComputedStyle(character).color;
       const animation = character.animate(
         [

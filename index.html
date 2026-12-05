@@ -300,33 +300,27 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
   .credentials, .skills-list, .education-detail, .contact-details { font-size: .84375rem; }
   .contact-links a:nth-child(2) { margin-inline-start: clamp(.9rem, 6vw, 2.6rem); }
 }
-html.theme-inverted {
-  color-scheme: dark;
-  --paper: #141414;
-  --ink: #f2f2f2;
-  --muted: #bcbcbc;
-  --line: #575757;
+html.theme-inverted { filter: invert(1); }
+.tilt-waterline {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: difference;
 }
-.theme-inverted .dark {
-  color: var(--ink);
-  background: #222;
-  --muted: #c6c6c6;
-  --line: #666;
+.tilt-waterline::before, .tilt-waterline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  background: #fff;
+  transition: top .16s ease-out;
 }
-.theme-inverted #healthcare-platform { background: #1b1b1b; }
-.theme-inverted .readme-action {
-  border-color: #ff6679;
-  background-image: linear-gradient(112deg, #ff667918 27%, #ff66793b 50%, #ff667918 73%);
+.tilt-waterline::before { left: 0; top: calc(68% - var(--water-rise, 0px)); }
+.tilt-waterline::after { right: 0; top: calc(68% + var(--water-rise, 0px)); }
+@media (prefers-reduced-motion: reduce) {
+  .tilt-waterline { display: none; }
 }
-.theme-inverted #internal-ai-chatbot-heading::after { height: clamp(8px, 1.1vw, 18px); }
-html.theme-inverted.is-glitching::after { opacity: .18; }
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: var(--paper);
-}
-html { scroll-padding-top: 6rem; }
 .theme-toggle {
   flex: 0 0 auto;
   align-items: center;
@@ -337,20 +331,22 @@ html { scroll-padding-top: 6rem; }
   background: transparent;
   border: 0;
   cursor: pointer;
-  font: bold 1rem/1.1 var(--mono);
+  font: bold 1.125rem/1.05 var(--mono);
 }
 .theme-toggle:not([hidden]) { display: inline-flex; }
-.theme-label { max-width: 100%; }
-.theme-mode { position: relative; display: inline-block; isolation: isolate; background: var(--paper); }
+.theme-label { max-width: 100%; padding-block-end: .25rem; }
+.theme-mode { position: relative; display: inline-block; }
 .theme-mode::after {
   content: "";
   position: absolute;
-  inset: -2px -2px -1px;
+  inset-inline: -2px;
+  top: calc(100% + 1px);
+  height: 4px;
   background: #fff;
   mix-blend-mode: difference;
   clip-path: polygon(
-    var(--mode-cut-left, 0%) var(--mode-cut-top-left, 76%),
-    var(--mode-cut-right, 100%) var(--mode-cut-top-right, 67%),
+    var(--mode-cut-left, 0%) var(--mode-cut-top-left, 29%),
+    var(--mode-cut-right, 100%) var(--mode-cut-top-right, 4%),
     86% var(--mode-cut-bottom, 100%),
     7% 100%
   );
@@ -390,12 +386,13 @@ html { scroll-padding-top: 6rem; }
     flex-direction: column;
     justify-content: center;
     gap: .15rem;
-    font-size: .875rem;
+    font-size: .9375rem;
   }
 }
 </style>
 </head>
 <body id="top">
+<div class="tilt-waterline" aria-hidden="true" hidden></div>
 <div class="topbar">
 <header class="wrap"><a class="brand" href="#top" aria-label="Priyansh Singh home">PS.</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Mandelbulb</a><a href="#contact">Contact</a></nav><button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false" hidden><span class="theme-label">Dark <span class="theme-mode">mode</span></span><span class="theme-track" aria-hidden="true"></span></button></header>
 </div>
@@ -544,8 +541,8 @@ html { scroll-padding-top: 6rem; }
   const themeMode = themeToggle.querySelector(".theme-mode");
   themeMode.style.setProperty("--mode-cut-left", `${Math.random() * 11}%`);
   themeMode.style.setProperty("--mode-cut-right", `${88 + Math.random() * 12}%`);
-  themeMode.style.setProperty("--mode-cut-top-left", `${72 + Math.random() * 9}%`);
-  themeMode.style.setProperty("--mode-cut-top-right", `${65 + Math.random() * 9}%`);
+  themeMode.style.setProperty("--mode-cut-top-left", `${16 + Math.random() * 30}%`);
+  themeMode.style.setProperty("--mode-cut-top-right", `${Math.random() * 28}%`);
   themeMode.style.setProperty("--mode-cut-bottom", `${95 + Math.random() * 5}%`);
   themeToggle.hidden = false;
   themeToggle.addEventListener("click", () => {
@@ -555,6 +552,27 @@ html { scroll-padding-top: 6rem; }
       localStorage.setItem("portfolio-dark-mode", inverted ? "on" : "off");
     } catch {}
   });
+
+  const waterline = document.querySelector(".tilt-waterline");
+  const waterMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  window.addEventListener("deviceorientation", ({ beta, gamma }) => {
+    if (waterMotion.matches || !Number.isFinite(beta) || !Number.isFinite(gamma)) return;
+
+    const radians = Math.PI / 180;
+    const pitch = beta * radians;
+    const roll = gamma * radians;
+    const rotation = (screen.orientation?.angle ?? window.orientation ?? 0) * radians;
+    const gravityX = -Math.cos(pitch) * Math.sin(roll);
+    const gravityY = Math.sin(pitch);
+    if (Math.hypot(gravityX, gravityY) < 0.15) return;
+
+    const screenX = gravityX * Math.cos(rotation) + gravityY * Math.sin(rotation);
+    const screenY = gravityY * Math.cos(rotation) - gravityX * Math.sin(rotation);
+    const slope = Math.max(-0.8, Math.min(0.8, -screenX / Math.max(0.1, Math.abs(screenY))));
+    const rise = Math.max(-innerHeight * 0.25, Math.min(innerHeight * 0.25, slope * innerWidth / 2));
+    waterline.style.setProperty("--water-rise", `${rise.toFixed(1)}px`);
+    waterline.hidden = false;
+  }, { passive: true });
 
   function animateVisibleCharacters(root) {
     if (typeof root.animate !== "function" || typeof IntersectionObserver !== "function") return;
@@ -619,7 +637,7 @@ html { scroll-padding-top: 6rem; }
       }
 
       const character = visible[Math.floor(Math.random() * visible.length)];
-      const red = portfolioRoot.classList.contains("theme-inverted") || character.closest(".dark") ? "#ff6679" : "#df102d";
+      const red = character.closest(".dark") ? "#ff5366" : "#df102d";
       const originalColor = getComputedStyle(character).color;
       const animation = character.animate(
         [

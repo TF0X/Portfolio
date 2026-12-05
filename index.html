@@ -29,7 +29,7 @@ a:hover { color: var(--muted); }
 :focus-visible { outline: 2px solid var(--muted); outline-offset: 5px; }
 .wrap { width: min(88%, 76rem); margin-inline: auto; }
 .dark { color: var(--paper); background: var(--ink); --muted: #bdbdbd; --line: #5e5e5e; }
-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
 nav { display: flex; flex-wrap: wrap; gap: .65rem clamp(1rem, 3vw, 2.75rem); }
 nav a, .brand { text-decoration: none; font: bold .875rem var(--mono); }
 nav a:hover { text-decoration: underline; }
@@ -302,18 +302,18 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
 }
 html.theme-inverted { filter: invert(1); }
 .theme-toggle {
-  min-width: 44px;
-  min-height: 44px;
+  flex: 0 0 1.75rem;
+  min-height: 1.75rem;
   padding: 0;
   color: inherit;
   background: transparent;
-  border: 1px solid var(--line);
+  border: 0;
   cursor: pointer;
 }
 .theme-toggle::before {
   content: "";
   display: block;
-  width: .9rem;
+  width: .75rem;
   aspect-ratio: 1;
   margin: auto;
   border: 1px solid currentColor;
@@ -321,11 +321,15 @@ html.theme-inverted { filter: invert(1); }
   background: linear-gradient(90deg, currentColor 50%, transparent 50%);
 }
 .theme-toggle[aria-pressed="true"]::before { transform: rotate(180deg); }
-.theme-toggle:hover { border-color: currentColor; }
+.theme-toggle:hover::before { outline: 1px solid currentColor; outline-offset: 2px; }
+@media (max-width: 50rem) {
+  .theme-toggle { min-height: 44px; }
+}
 @media (max-width: 26rem) {
-  header { display: grid; grid-template-columns: 1fr auto; gap: 0 .5rem; }
-  header nav { grid-column: 1 / -1; grid-row: 2; }
-  .theme-toggle { grid-column: 2; grid-row: 1; }
+  header { gap: .4rem; }
+  header nav { gap: .45rem; }
+  header nav a { padding-inline: 0; }
+  header .brand { min-width: 2rem; }
 }
 </style>
 </head>

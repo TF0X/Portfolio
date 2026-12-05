@@ -268,6 +268,31 @@ footer h2 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 0 0 .3em; }
     mix-blend-mode: difference;
   }
 }
+:is(#certifications, #skills, #education, #contact) h2 {
+  font-family: "Doto", var(--mono);
+  font-weight: 700;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.credentials, .skills-list, .education-detail, .contact-details {
+  font: .875rem/1.6 var(--mono);
+}
+.credentials li:nth-child(3n + 1),
+.skills-list > div:nth-child(3n + 3),
+.education-detail > p:first-of-type {
+  margin-inline-start: clamp(.4rem, 2.8vw, 1.3rem);
+}
+.credentials li:nth-child(3n + 3),
+.skills-list > div:nth-child(3n + 2),
+.education-detail > p:last-child,
+.contact-location {
+  margin-inline-start: clamp(.9rem, 6vw, 2.6rem);
+}
+.contact-links a:nth-child(2) { margin-inline-start: .65rem; }
+@media (max-width: 34rem) {
+  .credentials, .skills-list, .education-detail, .contact-details { font-size: .84375rem; }
+  .contact-links a:nth-child(2) { margin-inline-start: clamp(.9rem, 6vw, 2.6rem); }
+}
 </style>
 </head>
 <body id="top">

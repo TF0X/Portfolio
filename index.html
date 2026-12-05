@@ -374,21 +374,45 @@ html.theme-inverted { filter: invert(1); }
   .theme-track::before { transition: transform .18s ease; }
 }
 @media (max-width: 50rem) {
-  html { scroll-padding-top: 4rem; }
-}
-@media (max-width: 30rem) {
-  header { gap: .4rem; }
-  header nav { gap: .45rem; }
-  header nav a { padding-inline: 0; }
-  header .brand { min-width: 2rem; }
-  .theme-toggle {
-    flex-basis: 2.75rem;
-    flex-direction: column;
-    justify-content: center;
-    gap: .15rem;
-    font-size: .9375rem;
+  html { scroll-padding-top: 8rem; }
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .3rem 1rem;
+    padding-block: .55rem .25rem;
   }
+  header .brand { align-self: start; width: fit-content; }
+  header .theme-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: row;
+    gap: .55rem;
+    font-size: 1rem;
+  }
+  header nav {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-left: 12%;
+    justify-content: space-between;
+    gap: .45rem;
+    padding-top: .35rem;
+  }
+  header nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -8%;
+    width: 108%;
+    height: 1px;
+    background: var(--ink);
+    transform: rotate(-1.8deg);
+    transform-origin: center;
+    pointer-events: none;
+  }
+  header nav a { padding-inline: .15rem; }
 }
+
 </style>
 </head>
 <body id="top">
